@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Library, BookOpen, ArrowLeft, ChevronRight, Star, Quote, Lightbulb, Bookmark } from 'lucide-react';
 import { masterClassics, ClassicBook } from '../data/master_classics';
-import MarkdownRenderer from '../components/MarkdownRenderer';
 import { loadBookmarks, toggleBookmark as toggleBookmarkService } from '../services/dataService';
 
 const schoolLabels: Record<string, { label: string; color: string }> = {

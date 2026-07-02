@@ -5,10 +5,7 @@ function safeGet(key: string): string | null {
   try { return localStorage.getItem(key); } catch { return null; }
 }
 function safeSet(key: string, val: string) {
-  try { localStorage.setItem(key, val); } catch {}
-}
-function safeRemove(key: string) {
-  try { localStorage.removeItem(key); } catch {}
+  try { localStorage.setItem(key, val); } catch { /* ignored */ }
 }
 
 async function getUserId(): Promise<string | null> {
@@ -133,7 +130,7 @@ export async function saveCompletedSection(sectionId: string): Promise<void> {
       arr.push(sectionId);
       safeSet(LS_KEYS.COMPLETED_SECTIONS, JSON.stringify(arr));
     }
-  } catch {}
+  } catch { /* ignored */ }
 }
 
 // ========== Case Progress ==========
@@ -181,7 +178,7 @@ export async function saveCompletedCase(caseId: string): Promise<void> {
       arr.push(caseId);
       safeSet(LS_KEYS.COMPLETED_CASES, JSON.stringify(arr));
     }
-  } catch {}
+  } catch { /* ignored */ }
 }
 
 // ========== Workbench Notes ==========
@@ -264,8 +261,8 @@ export async function saveWorkbenchNote(note: { title: string; content: string; 
       updatedAt: now,
     });
     safeSet(LS_KEYS.WORKBENCH_DRAFTS, JSON.stringify(drafts));
-  } catch {}
-  
+  } catch { /* ignored */ }
+
   return localNote;
 }
 
@@ -292,7 +289,7 @@ export async function updateWorkbenchNote(id: string, updates: { title?: string;
       drafts[idx].updatedAt = Date.now();
       safeSet(LS_KEYS.WORKBENCH_DRAFTS, JSON.stringify(drafts));
     }
-  } catch {}
+  } catch { /* ignored */ }
 }
 
 export async function deleteWorkbenchNote(id: string): Promise<void> {
@@ -311,7 +308,7 @@ export async function deleteWorkbenchNote(id: string): Promise<void> {
     const raw = safeGet(LS_KEYS.WORKBENCH_DRAFTS);
     const drafts = raw ? JSON.parse(raw) : [];
     safeSet(LS_KEYS.WORKBENCH_DRAFTS, JSON.stringify(drafts.filter((d: any) => d.id !== id)));
-  } catch {}
+  } catch { /* ignored */ }
 }
 
 // ========== Bookmarks ==========

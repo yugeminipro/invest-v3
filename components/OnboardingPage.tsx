@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { ArrowRight, ArrowLeft, Sparkles, BookOpen, TrendingUp, Target, CheckCircle } from 'lucide-react';
+import { ArrowRight, ArrowLeft, Sparkles, TrendingUp, Target, CheckCircle } from 'lucide-react';
 import { UserProfile, DEFAULT_USER_PROFILE } from '../types';
 
 interface Props {

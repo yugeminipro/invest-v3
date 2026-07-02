@@ -6,7 +6,7 @@ import LandingPage from './components/LandingPage';
 import SettingsPanel from './components/SettingsPanel';
 import AuthPage from './components/AuthPage';
 import OnboardingPage from './components/OnboardingPage';
-import { AppTab, UserProfile, DEFAULT_USER_PROFILE } from './types';
+import { AppTab } from './types';
 
 const ChatModule = lazy(() => import('./modules/ChatModule'));
 const CourseModule = lazy(() => import('./modules/CourseModule'));
@@ -19,7 +19,7 @@ function safeGet(key: string): string | null {
   try { return localStorage.getItem(key); } catch { return null; }
 }
 function safeSet(key: string, val: string) {
-  try { localStorage.setItem(key, val); } catch {}
+  try { localStorage.setItem(key, val); } catch { /* ignored */ }
 }
 
 const Loading = () => (
@@ -53,7 +53,7 @@ const AppContent: React.FC = () => {
     return (
       <OnboardingPage
         onComplete={(profile) => {
-          try { localStorage.setItem('vim_user_profile_v2', JSON.stringify(profile)); } catch {}
+          try { localStorage.setItem('vim_user_profile_v2', JSON.stringify(profile)); } catch { /* ignored */ }
           setOnboardingDone(true);
         }}
       />

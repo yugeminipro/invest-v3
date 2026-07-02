@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from 'react';
-import { GraduationCap, ChevronRight, ChevronDown, CheckCircle, Lock, ArrowLeft, BookOpen, Award } from 'lucide-react';
+import { GraduationCap, ChevronRight, ChevronDown, CheckCircle, ArrowLeft, BookOpen, Award } from 'lucide-react';
 import { COURSE_CHAPTERS } from '../constants/courseContent';
 import MarkdownRenderer from '../components/MarkdownRenderer';
 import { loadCompletedSections, saveCompletedSection } from '../services/dataService';
-import type { CourseChapter, CourseSection, QuizQuestion } from '../types';
+import type { CourseChapter, CourseSection } from '../types';
 
 const CourseModule: React.FC = () => {
   const [view, setView] = useState<'overview' | 'section' | 'quiz'>('overview');
   const [activeSection, setActiveSection] = useState<CourseSection | null>(null);
   const [activeChapter, setActiveChapter] = useState<CourseChapter | null>(null);
   const [completed, setCompleted] = useState<string[]>([]);
-  const [loaded, setLoaded] = useState(false);
   const [expandedChapters, setExpandedChapters] = useState<Set<string>>(new Set(['s1-risks']));
   const [quizState, setQuizState] = useState<{
     current: number;
@@ -21,14 +20,13 @@ const CourseModule: React.FC = () => {
   useEffect(() => {
     loadCompletedSections().then(ids => {
       setCompleted(ids);
-      setLoaded(true);
     });
   }, []);
 
   const toggleChapter = (id: string) => {
     setExpandedChapters(prev => {
       const s = new Set(prev);
-      s.has(id) ? s.delete(id) : s.add(id);
+      if (s.has(id)) { s.delete(id); } else { s.add(id); }
       return s;
     });
   };

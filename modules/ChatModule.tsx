@@ -1,8 +1,7 @@
 import React, { useState, useRef, useEffect, useCallback } from 'react';
-import { Send, Loader2, Trash2, ChevronDown, Sparkles, Download, Plus, MessageSquare, MoreVertical } from 'lucide-react';
+import { Send, Loader2, Trash2, ChevronDown, Sparkles, Download, Plus, MessageSquare } from 'lucide-react';
 import { Message, Role } from '../types';
 import { getAiResponseStream } from '../services/aiService';
-import { loadChatHistory, saveChatHistory } from '../services/dataService';
 import MarkdownRenderer from '../components/MarkdownRenderer';
 
 interface Props {
@@ -44,7 +43,7 @@ function loadConversations(): Conversation[] {
 }
 
 function saveConversations(convs: Conversation[]) {
-  try { localStorage.setItem('vim_conversations', JSON.stringify(convs.slice(-20))); } catch {}
+  try { localStorage.setItem('vim_conversations', JSON.stringify(convs.slice(-20))); } catch { /* ignored */ }
 }
 
 function generateId() { return `conv_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`; }

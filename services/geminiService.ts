@@ -180,14 +180,14 @@ export const streamMessageToGemini = async function* (
         model = "doubao-pro-32k"; 
     }
     
-    let requestBody: any = {
+    const requestBody: any = {
         model: model,
         messages: messages,
         stream: true,
         temperature: 0.7,
         max_tokens: 2000
     };
-    let headers: any = {
+    const headers: any = {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${apiKey}`
     };
@@ -237,7 +237,7 @@ export const streamMessageToGemini = async function* (
                     const content = json.choices?.[0]?.delta?.content || 
                                   json.choices?.[0]?.message?.content || "";
                     if (content) yield content;
-                } catch (e) {
+    } catch (_e) {
                     // ignore partial json
                 }
             }
@@ -432,7 +432,7 @@ export const generateNewCaseStudy = async (): Promise<any> => {
 
     try {
         return JSON.parse(content);
-    } catch (e) {
+    } catch (_e) {
         console.error("Failed to parse generated case study:", content);
         throw new Error("生成案例失败，请重试。");
     }

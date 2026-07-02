@@ -1,11 +1,9 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { Search, Star, ArrowLeft, BarChart3, CheckCircle, XCircle, ChevronRight, Eye, EyeOff } from 'lucide-react';
+import { Search, ArrowLeft, CheckCircle, XCircle, ChevronRight, Eye, EyeOff } from 'lucide-react';
 import { CASE_STUDIES, CaseStudy } from '../data/caseStudies';
 import { loadCompletedCases, saveCompletedCase } from '../services/dataService';
 
 type CaseView = 'list' | 'investigate' | 'result';
-
-const difficultyLabels = ['', '入门', '初级', '中级', '高级', '专家'];
 
 const CaseStudyModule: React.FC = () => {
   const [view, setView] = useState<CaseView>('list');
@@ -248,7 +246,7 @@ const CaseStudyModule: React.FC = () => {
           {/* Step 3: Questions */}
           {step === 3 && (
             <div className="animate-fade-in space-y-6">
-              {activeCase.questions.map((q, qi) => {
+              {activeCase.questions.map((q) => {
                 const answered = answers.find(a => a.qid === q.id);
                 return (
                   <div key={q.id} className="p-5 rounded-2xl bg-white dark:bg-stone-900/60 border border-stone-200 dark:border-stone-800">

@@ -23,7 +23,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     root.classList.remove('dark', 'light');
     root.classList.add(theme);
     root.style.colorScheme = theme;
-    try { localStorage.setItem('vim_theme', theme); } catch {}
+    try { localStorage.setItem('vim_theme', theme); } catch { /* ignored */ }
   }, [theme]);
 
   const toggleTheme = () => setTheme(prev => prev === 'dark' ? 'light' : 'dark');

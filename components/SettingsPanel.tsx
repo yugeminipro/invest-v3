@@ -128,7 +128,7 @@ const SettingsPanel: React.FC<Props> = ({ isOpen, onClose }) => {
       try {
         const savedProfile = localStorage.getItem('vim_user_profile_v2');
         if (savedProfile) setProfile({ ...DEFAULT_USER_PROFILE, ...JSON.parse(savedProfile) });
-      } catch {}
+      } catch { /* ignored */ }
     }
   }, [isOpen]);
 
@@ -153,7 +153,7 @@ const SettingsPanel: React.FC<Props> = ({ isOpen, onClose }) => {
   const handleSaveProfile = () => {
     try {
       localStorage.setItem('vim_user_profile_v2', JSON.stringify(profile));
-    } catch {}
+    } catch { /* ignored */ }
   };
 
   const handleTest = async () => {

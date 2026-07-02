@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { BookOpen, Search, MessageCircle, Library, ArrowRight, Sparkles, GraduationCap, TrendingUp, Flame, BookMarked } from 'lucide-react';
+import { BookOpen, Search, MessageCircle, Library, ArrowRight, Sparkles, GraduationCap, Flame, BookMarked } from 'lucide-react';
 import { AppTab } from '../types';
 import { loadCompletedSections, loadCompletedCases, loadBookmarks } from '../services/dataService';
 

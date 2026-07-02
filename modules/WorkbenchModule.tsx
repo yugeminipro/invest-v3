@@ -1,13 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Briefcase, Save, Sparkles, FileText, TrendingUp, ArrowLeft, Trash2, Plus, Loader2 } from 'lucide-react';
+import { Briefcase, Save, Sparkles, FileText, ArrowLeft, Trash2, Plus, Loader2 } from 'lucide-react';
 import { getAiResponse } from '../services/aiService';
 import MarkdownRenderer from '../components/MarkdownRenderer';
 import { loadWorkbenchNotes, saveWorkbenchNote, updateWorkbenchNote, deleteWorkbenchNote, WorkbenchNote } from '../services/dataService';
-import { Message, Role } from '../types';
 
 const WorkbenchModule: React.FC = () => {
   const [notes, setNotes] = useState<WorkbenchNote[]>([]);
-  const [loaded, setLoaded] = useState(false);
   const [activeNote, setActiveNote] = useState<WorkbenchNote | null>(null);
   const [content, setContent] = useState('');
   const [title, setTitle] = useState('');
@@ -19,7 +17,6 @@ const WorkbenchModule: React.FC = () => {
   useEffect(() => {
     loadWorkbenchNotes().then(n => {
       setNotes(n);
-      setLoaded(true);
     });
   }, []);
 

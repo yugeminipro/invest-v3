@@ -162,7 +162,7 @@ async function streamOpenAI(
             fullText += delta;
             onChunk(fullText, false);
           }
-        } catch {}
+        } catch { /* ignored */ }
       }
     }
   } finally {
@@ -220,7 +220,7 @@ async function streamGemini(
             fullText += text;
             onChunk(fullText, false);
           }
-        } catch {}
+        } catch { /* ignored */ }
       }
     }
   } finally {
